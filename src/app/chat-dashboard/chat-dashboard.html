@@ -1,0 +1,23 @@
+ 
+<body id="body">
+  <main class="chat-wrapper" role="application" aria-label="LLM chat interface">
+    <app-chat-header></app-chat-header>
+
+    <section id="messages" class="messages" aria-live="polite" aria-atomic="false">
+      <app-chat-message [data]="'Hi — send a prompt to start the conversation.'"></app-chat-message>
+      @for (item of messages; track item.id) {
+        <app-chat-message [data]="item.data" [direction]="item.direction"></app-chat-message>
+      }
+    @if (isThinking()) {
+           <div id="typingIndicator" class="typing" aria-hidden="true" >
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span style="margin-left:8px;font-size:13px;color:#374151">LLM is typing…</span>
+     </div>
+    }
+
+    </section>
+
+     <app-chat-composer (onSend)="onSend($event)"></app-chat-composer>
+  </main>
+</body>
+ 

@@ -1,0 +1,13 @@
+
+<div id="messageForm" class="composer" >
+      <textarea id="inputMessage"
+                name="message"
+                [formControl]="form"
+                placeholder="Write a message... (Shift+Enter for newline)"
+                aria-label="Message input"
+                rows="1"></textarea>
+
+      <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+        <button id="sendBtn" (click)="send()" [disabled]="!form.valid"  type="submit">Send</button>
+      </div>
+ </div>
